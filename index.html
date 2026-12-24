@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#e2230f" />
+  <title>خد فطيرك — فطير مشلتت على مزاجك</title>
+  <meta name="description" content="خد فطيرك: سلسلة مطاعم فطير. اختار حشواتك على مزاجك، وإحنا بنبيع لايف ستايل بسمنة بلدي." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/hero-man.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e2230f'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23fff'/%3E%3Ccircle cx='26' cy='27' r='4' fill='%23e2230f'/%3E%3Ccircle cx='38' cy='35' r='4' fill='%23e2230f'/%3E%3Ccircle cx='27' cy='40' r='3' fill='%23e2230f'/%3E%3C/svg%3E" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: "#e2230f",
+              redDeep: "#b81608",
+              teal: "#0e9a94",
+              tealDeep: "#0a807b",
+              yellow: "#ffc82e",
+              ink: "#1b1412",
+            },
+          },
+          fontFamily: {
+            display: ['"Lalezar"', '"Cairo"', "sans-serif"],
+            body: ["Cairo", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="font-body text-brand-ink antialiased">
+
+  <!-- ======================= HEADER ======================= -->
+  <header id="siteHeader" class="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_2px_18px_rgba(0,0,0,0.10)]">
+    <div class="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6">
+
+      <!-- brand -->
+      <a href="#home" class="flex shrink-0 items-center gap-2" aria-label="خد فطيرك">
+        <svg class="h-9 w-9 sm:h-10 sm:w-10" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="#e2230f">
+            <circle cx="32" cy="32" r="30" />
+          </g>
+          <g fill="#fff">
+            <circle cx="32" cy="32" r="21" />
+          </g>
+          <g fill="#e2230f">
+            <circle cx="26" cy="26" r="4" />
+            <circle cx="38" cy="34" r="4" />
+            <circle cx="27" cy="40" r="3.4" />
+            <path d="M32 32 L52 24 A21 21 0 0 1 52 40 Z" />
+          </g>
+          <path d="M32 32 L52 24 M32 32 L52 40" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg>
+        <span class="font-display text-[26px] leading-none text-brand-red sm:text-[30px]">خد فطيرك!</span>
+      </a>
+
+      <!-- desktop nav -->
+      <nav class="hidden items-center gap-7 text-[15px] font-bold text-neutral-800 lg:flex">
+        <a href="#home" data-section="#home" class="nav-link active">الرئيسية</a>
+        <a href="#menu" data-section="#menu" class="nav-link">المنيو</a>
+        <a href="#branches" data-section="#branches" class="nav-link">الفروع</a>
+        <a href="#story" data-section="#story" class="nav-link">عننا</a>
+      </nav>
+
+      <!-- actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" class="hidden h-9 w-9 items-center justify-center rounded-full border border-neutral-300 text-xs font-extrabold text-neutral-700 transition hover:border-brand-red hover:text-brand-red sm:flex" aria-label="English">EN</button>
+        <a href="#menu" class="hidden items-center gap-2 rounded-full bg-brand-red px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_4px_0_#a51205] transition hover:-translate-y-0.5 hover:bg-[#f22d18] active:translate-y-0.5 active:shadow-[0_1px_0_#a51205] sm:inline-flex">
+          اطلب دلوقتي
+          <i class="fa-solid fa-basket-shopping text-xs"></i>
+        </a>
+        <button type="button" id="cartBtn" class="relative grid h-10 w-10 place-items-center rounded-full bg-brand-ink text-white transition hover:bg-brand-red" aria-label="السلة">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span id="cartBadge" class="cart-badge absolute -top-1 -left-1 grid h-5 min-w-[20px] place-items-center rounded-full bg-brand-yellow px-1 text-[11px] font-extrabold text-brand-ink">0</span>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="grid h-10 w-10 place-items-center rounded-full border border-neutral-200 text-lg text-brand-ink lg:hidden" aria-label="القائمة">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="hidden border-t border-neutral-100 bg-white px-4 pb-4 pt-2 shadow-xl lg:hidden">
+      <nav class="flex flex-col gap-1 text-base font-bold text-neutral-800">
+        <a href="#home" class="rounded-2xl px-4 py-3 hover:bg-neutral-100">الرئيسية</a>
+        <a href="#menu" class="rounded-2xl px-4 py-3 hover:bg-neutral-100">المنيو</a>
+        <a href="#branches" class="rounded-2xl px-4 py-3 hover:bg-neutral-100">الفروع</a>
+        <a href="#story" class="rounded-2xl px-4 py-3 hover:bg-neutral-100">عننا</a>
+        <a href="#menu" class="mt-2 rounded-2xl bg-brand-red px-4 py-3 text-center text-white">اطلب دلوقتي</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================= HERO ======================= -->
+  <section id="home" class="hero relative overflow-hidden">
+    <div class="hero-stage" id="heroStage">
+
+      <!-- cheese drip strip (transparent PNG) -->
+      <img src="assets/cheese-strip.png" class="cheese-strip" alt="" aria-hidden="true" width="1044" height="138" />
+
+      <!-- small caption (top-left like the original) -->
+      <div class="hero-caption">
+        فكرة المشروع اللي جابت<br />
+        أيامها دور هبوط في 2008،<br />
+        بقت أكبر براند فطير
+      </div>
+
+      <!-- speech bubble (HTML, not an image) -->
+      <div class="hero-bubble" aria-hidden="true">
+        <span class="bubble-cloud">سلسلة مطاعم..</span>
+        <span class="bubble-dot bd1"></span>
+        <span class="bubble-dot bd2"></span>
+        <span class="bubble-dot bd3"></span>
+      </div>
+
+      <!-- hero man (cutout PNG, transparent background). Hidden at rest, appears when the feteer explodes -->
+      <img src="assets/hero-man.png" class="hero-man" alt="شاب أفرو بجاكيت أحمر رافع إيديه" width="298" height="200" />
+
+      <!-- feteer split in two halves. On scroll the halves explode apart and the man appears -->
+      <div class="hero-feteer" id="heroFeteer" role="img" aria-label="صينية فطير بالجبنة السايحة">
+        <img src="assets/tray-half-a.png" class="hf-half hf-a" alt="" aria-hidden="true" />
+        <img src="assets/tray-half-b.png" class="hf-half hf-b" alt="" aria-hidden="true" />
+        <span class="hf-burst" aria-hidden="true"></span>
+      </div>
+
+      <!-- huge title as real HTML text: one whole word, no letter split -->
+      <h1 class="hero-title"><span class="hero-title-in">خد فطيرك!</span></h1>
+
+      <!-- confetti cubes -->
+      <span class="cube cu1" aria-hidden="true"></span>
+      <span class="cube cu2" aria-hidden="true"></span>
+      <span class="cube cu3" aria-hidden="true"></span>
+      <span class="cube cu4" aria-hidden="true"></span>
+
+      <!-- 100% -->
+      <div class="hero-badge">
+        <div class="font-display text-4xl leading-none drop-shadow-[0_4px_0_rgba(110,10,4,.35)] sm:text-6xl">100%</div>
+        <div class="mt-1 text-[11px] font-bold text-white sm:text-sm">سمنة بلدي</div>
+      </div>
+
+      <!-- CTA -->
+      <a href="#menu" class="hero-cta inline-flex items-center gap-2 rounded-full bg-brand-yellow px-4 py-2.5 text-xs font-extrabold text-[#2a1206] shadow-[0_5px_0_#c28f10] transition hover:-translate-y-0.5 hover:bg-[#ffd45c] active:translate-y-0.5 active:shadow-[0_1px_0_#c28f10] sm:px-7 sm:py-3.5 sm:text-base">
+        اطلب دلوقتي
+        <i class="fa-solid fa-basket-shopping"></i>
+      </a>
+    </div>
+
+    <!-- floating feteer that travels to the menu ring on scroll -->
+    <img src="assets/hero-tray.png" id="rideFeteer" class="ride-feteer" alt="" aria-hidden="true" />
+  </section>
+
+  <!-- ======================= MENU (teal) ======================= -->
+  <section id="menu" class="menu-section relative overflow-hidden py-12 text-white sm:py-16 lg:min-h-[calc(100svh-64px)] lg:py-10">
+    <div class="menu-inner relative mx-auto max-w-[1280px] px-4 sm:px-6">
+
+      <!-- heading (right) -->
+      <div class="menu-head">
+        <span class="menu-kicker">خد فطيرك!</span>
+        <h2 class="font-display text-[clamp(34px,4.8vw,68px)] leading-[1.12]">
+          فطيرك على<br />مزاجك.
+        </h2>
+      </div>
+
+      <!-- paragraph (left) -->
+      <p class="menu-para">
+        استمتع بأشهى حشوات الفطير..<br />
+        واللي فيه يزيد وزن الفطيرة.
+      </p>
+
+      <!-- ring stage -->
+      <div class="menu-stage-outer">
+        <div id="menuStage" class="menu-stage">
+
+          <!-- category tabs -->
+          <div class="menu-tabs" role="tablist" aria-label="نوع الفطير">
+            <button type="button" class="menu-tab active" data-tab="pizza" role="tab" aria-selected="true">
+              <i class="fa-solid fa-pizza-slice"></i>
+              بيتزا
+            </button>
+            <button type="button" class="menu-tab" data-tab="feteer" role="tab" aria-selected="false">
+              <i class="fa-solid fa-bowl-food"></i>
+              فطير
+            </button>
+          </div>
+
+          <!-- center feteer + steam + toppings that get thrown on it live -->
+          <div id="centerFeteer" class="center-feteer">
+            <div class="steam" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="feteer-spin">
+              <img src="assets/feteer-top.png" alt="فطير بيتزا بالبيبروني والجبنة السايحة" width="840" height="840" />
+              <div id="feteerToppings" class="feteer-toppings" aria-hidden="true"></div>
+            </div>
+            <span id="feteerImpact" class="feteer-impact" aria-hidden="true"></span>
+          </div>
+
+          <!-- thumbs injected by script.js -->
+        </div>
+      </div>
+
+      <!-- price (left) -->
+      <div class="menu-calc">
+        <div class="text-sm font-bold text-white/90">الحساب</div>
+        <div class="mt-1 flex items-end justify-start gap-2" dir="ltr">
+          <span id="extraValue" class="mb-3 font-display text-2xl leading-none text-brand-yellow sm:text-3xl">+25</span>
+          <span id="priceValue" class="font-display text-6xl leading-none sm:text-7xl">245</span>
+          <span class="mb-1 font-display text-2xl leading-none text-brand-yellow sm:text-3xl">ج.م</span>
+        </div>
+        <button type="button" id="addToCart" class="btn-yellow mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-extrabold text-[#2a1206] sm:w-auto sm:text-lg">
+          <i class="fa-solid fa-cart-plus text-sm"></i>
+          أضف للسلة
+        </button>
+      </div>
+
+      <!-- item name + counter (right) -->
+      <div class="menu-meta">
+        <div id="itemName" class="font-display text-2xl leading-none sm:text-3xl">فطير البيتزا</div>
+        <div class="mt-1 flex items-center justify-end gap-1.5 text-sm font-bold text-white/90">
+          <span id="selCount" class="font-display text-4xl leading-none">1</span>
+          <span>من 14</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= STORY (white) ======================= -->
+  <section id="story" class="story relative overflow-hidden bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+
+      <div class="grid items-start gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+        <!-- statement -->
+        <p class="io-reveal text-right font-extrabold text-2xl leading-[1.55] text-[#141414] sm:text-[32px] lg:text-[38px]">
+          إحنا مش بنبيع فطير.<br />
+          إحنا بنبيع لايف ستايل<br />
+          بسمنة بلدي.
+        </p>
+
+        <!-- link columns -->
+        <div class="grid grid-cols-2 gap-8 text-right sm:grid-cols-4">
+          <div class="io-reveal">
+            <h3 class="font-extrabold text-base text-brand-red">المنيو</h3>
+            <ul class="mt-3 space-y-2 text-sm font-semibold text-neutral-500">
+              <li><a href="#menu" class="transition hover:text-brand-red">فطير البيتزا</a></li>
+              <li><a href="#menu" class="transition hover:text-brand-red">الفطير الحادق</a></li>
+              <li><a href="#menu" class="transition hover:text-brand-red">الفطير الحلو</a></li>
+            </ul>
+          </div>
+          <div class="io-reveal" style="transition-delay:.08s">
+            <h3 class="font-extrabold text-base text-brand-red">عننا</h3>
+            <ul class="mt-3 space-y-2 text-sm font-semibold text-neutral-500">
+              <li><a href="#story" class="transition hover:text-brand-red">قصتنا</a></li>
+              <li><a href="#story" class="transition hover:text-brand-red">أصالة المكونات</a></li>
+              <li><a href="#menu" class="transition hover:text-brand-red">اطلب فطيرك</a></li>
+            </ul>
+          </div>
+          <div class="io-reveal" style="transition-delay:.16s">
+            <h3 class="font-extrabold text-base text-brand-red">الفروع</h3>
+            <ul class="mt-3 space-y-2 text-sm font-semibold text-neutral-500">
+              <li><a href="#branches" class="transition hover:text-brand-red">فرع الملز</a></li>
+              <li><a href="#branches" class="transition hover:text-brand-red">فرع الربوة</a></li>
+              <li><a href="#branches" class="transition hover:text-brand-red">أوقات العمل</a></li>
+            </ul>
+          </div>
+          <div class="io-reveal" style="transition-delay:.24s">
+            <h3 class="font-extrabold text-base text-brand-red">كلمنا</h3>
+            <ul class="mt-3 space-y-2 text-sm font-semibold text-neutral-500">
+              <li><a href="tel:+966550000000" class="transition hover:text-brand-red">اتصل بينا</a></li>
+              <li><a href="#" class="transition hover:text-brand-red">انستجرام</a></li>
+              <li><a href="#" class="transition hover:text-brand-red">تيك توك</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- giant red wordmark -->
+      <div class="brand-wall io-reveal mt-12 sm:mt-16" aria-hidden="true">
+        <svg class="brand-pie" viewBox="0 0 100 100">
+          <g fill="#e2230f">
+            <circle cx="50" cy="50" r="44" />
+            <circle cx="50" cy="11" r="8" /><circle cx="77" cy="15" r="8" /><circle cx="95" cy="35" r="8" /><circle cx="95" cy="65" r="8" />
+            <circle cx="77" cy="85" r="8" /><circle cx="50" cy="89" r="8" /><circle cx="23" cy="85" r="8" /><circle cx="5" cy="65" r="8" />
+            <circle cx="5" cy="35" r="8" /><circle cx="23" cy="15" r="8" />
+          </g>
+          <circle cx="50" cy="50" r="38" fill="#fff" />
+          <circle cx="50" cy="50" r="29" fill="#e2230f" />
+          <circle cx="42" cy="42" r="5" fill="#fff" />
+          <circle cx="58" cy="54" r="5" fill="#fff" />
+          <circle cx="40" cy="60" r="4.2" fill="#fff" />
+          <path d="M50 50 L74 30 A29 29 0 0 0 50 21 Z" fill="#fff" />
+          <path d="M50 50 L74 30" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+          <path d="M50 50 L50 21" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div id="brandWord" class="font-display text-[clamp(88px,18vw,270px)] leading-[0.95] text-brand-red whitespace-nowrap">خد فطيرك</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer id="branches" class="bg-brand-ink pt-16 text-white">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="grid gap-10 pb-12 md:grid-cols-2 lg:grid-cols-4">
+
+        <!-- brand -->
+        <div>
+          <a href="#home" class="flex items-center gap-2">
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-brand-red text-white">
+              <i class="fa-solid fa-pizza-slice -rotate-12 text-lg"></i>
+            </span>
+            <span class="font-display text-3xl leading-none text-white">خد فطيرك!</span>
+          </a>
+          <p class="mt-4 max-w-xs text-sm font-medium leading-relaxed text-white/60">
+            سلسلة مطاعم فطير. إحنا مش بنبيع فطير.. إحنا بنبيع لايف ستايل بسمنة بلدي.
+          </p>
+          <div class="mt-5 flex items-center gap-2">
+            <a href="#" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-brand-yellow hover:text-brand-ink" aria-label="تيك توك"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-brand-yellow hover:text-brand-ink" aria-label="انستجرام"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-brand-yellow hover:text-brand-ink" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-brand-yellow hover:text-brand-ink" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- links -->
+        <div>
+          <h4 class="font-display text-lg text-brand-yellow">روابط سريعة</h4>
+          <ul class="mt-4 space-y-2.5 text-sm font-semibold text-white/70">
+            <li><a href="#home" class="transition hover:text-white">الرئيسية</a></li>
+            <li><a href="#menu" class="transition hover:text-white">المنيو</a></li>
+            <li><a href="#story" class="transition hover:text-white">عننا</a></li>
+            <li><a href="#branches" class="transition hover:text-white">الفروع</a></li>
+          </ul>
+        </div>
+
+        <!-- branches -->
+        <div>
+          <h4 class="font-display text-lg text-brand-yellow">فروعنا</h4>
+          <ul class="mt-4 space-y-4 text-sm font-semibold text-white/70">
+            <li class="flex gap-3">
+              <i class="fa-solid fa-location-dot mt-1 text-brand-red"></i>
+              <div>
+                <div class="text-white">فرع الملز</div>
+                <div class="text-xs font-medium text-white/55">أمام معهد الإدارة، حي الظباط — الرياض</div>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <i class="fa-solid fa-location-dot mt-1 text-brand-red"></i>
+              <div>
+                <div class="text-white">فرع الربوة</div>
+                <div class="text-xs font-medium text-white/55">الرياض</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- contact -->
+        <div>
+          <h4 class="font-display text-lg text-brand-yellow">كلمنا</h4>
+          <ul class="mt-4 space-y-3 text-sm font-semibold text-white/70">
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-brand-red"></i>
+              <span dir="ltr">+966 55 000 0000</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-regular fa-clock text-brand-red"></i>
+              <span>يومياً من 10 الصبح لـ 2 بالليل</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-motorcycle text-brand-red"></i>
+              <span>توصيل في كل الأوقات</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs font-semibold text-white/45 sm:flex-row">
+        <span>© <span id="year">2026</span> خد فطيرك. كل الحقوق محفوظة.</span>
+        <span>اتعمل بكل حب <i class="fa-solid fa-heart text-brand-red"></i> للفطير</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= CHECKOUT POP-UP ======================= -->
+  <div id="checkout" class="checkout" aria-hidden="true">
+    <div class="checkout-backdrop" data-checkout-close></div>
+    <div class="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button type="button" class="checkout-close" id="checkoutClose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+      <div class="checkout-pie" aria-hidden="true"><img src="assets/feteer-top.png" alt="" width="840" height="840" /></div>
+
+      <h3 id="checkoutTitle" class="checkout-title">كله جاهز.<br />دوس بس.</h3>
+
+      <div class="checkout-row">
+        <div class="ck-main">
+          <div class="ck-name">فطيرة</div>
+          <div class="ck-sub" id="ckToppings">بيبروني</div>
+        </div>
+      </div>
+
+      <div class="checkout-row">
+        <span class="ck-side"><i class="fa-solid fa-location-dot"></i></span>
+        <div class="ck-main">
+          <div class="ck-name">البيت</div>
+          <div class="ck-sub">12 شارع الفلكى، وسط البلد</div>
+        </div>
+        <span class="ck-check"><i class="fa-solid fa-check"></i></span>
+      </div>
+
+      <div class="checkout-row">
+        <span class="ck-side"><i class="fa-regular fa-credit-card"></i></span>
+        <div class="ck-main">
+          <div class="ck-name">فيزا آخرها 4242</div>
+          <div class="ck-sub">كارت مستعمل</div>
+        </div>
+        <span class="ck-check ck-dot"></span>
+      </div>
+
+      <div class="checkout-total">
+        <span class="ck-total-label">الحساب</span>
+        <span class="ck-total-value"><b id="ckPrice">245</b><i>ج.م</i></span>
+      </div>
+
+      <button type="button" id="checkoutOrder" class="checkout-order">اطلب دلوقتي</button>
+      <div class="checkout-note">الفاتورة دي مش هتوصلك، دي مجرد هزار</div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div id="toast" class="toast flex items-center gap-3 rounded-full bg-brand-ink px-5 py-3 text-sm font-bold text-white shadow-2xl ring-1 ring-white/10">
+    <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-yellow text-brand-ink"><i class="fa-solid fa-check text-xs"></i></span>
+    <span id="toastText">تمت الإضافة للسلة</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
